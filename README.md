@@ -10,7 +10,7 @@ maimai Timing Align 是一个用于将 maimai 游玩录屏与对应录音对齐�
 - `BACKEND_API.md`：HTTP API 参考。
 - `PLAN.md`：项目实施规划。
 
-根目录、前端和后端分别维护独立 Git 历史。根仓库用于项目级说明和协作文档；前后端代码历史分别在各自目录中维护。
+根目录、前端和后端分别维护独立 Git 历史。根仓库通过 Git submodule 引用前后端仓库，项目级说明和协作文档保存在根仓库中。
 
 ## 环境要求
 
@@ -68,4 +68,4 @@ dotnet build
 
 ## 仓库布局
 
-本项目有三个独立 Git 仓库：项目根仓库、`frontend/` 和 `backend/`。分别进入对应目录执行 Git 命令；根仓库不把前后端当作 Git submodule 管理。
+本项目有三个独立 Git 仓库：项目根仓库、`frontend/` 和 `backend/`。分别进入对应目录执行 Git 命令；根仓库通过 `.gitmodules` 使用相对地址引用同一 GitHub 组织下的 `frontend` 和 `backend` 仓库。完整克隆请使用 `git clone --recurse-submodules <根仓库地址>`。
