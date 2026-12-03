@@ -1,6 +1,6 @@
 [submodule "backend"]
 	path = backend
-	url = ../backend.git
+	url = ../MaimaiTimingAlign.Backend.git
 [submodule "frontend"]
 	path = frontend
-	url = ../frontend.git
+	url = ../MaimaiTimingAlign.Frontend.git
