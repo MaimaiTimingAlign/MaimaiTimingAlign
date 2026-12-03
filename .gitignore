@@ -1,0 +1,25 @@
+# IDE and operating system
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# .NET build output
+**/bin/
+**/obj/
+
+# JavaScript dependencies and build output
+**/node_modules/
+**/dist/
+
+# Logs and local environment files
+*.log
+*.local
+.env
+.env.*
+!.env.example
+
+# Runtime media and generated files
+**/uploads/
+**/data/
+**/temp/
