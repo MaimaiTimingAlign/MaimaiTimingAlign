@@ -21,22 +21,19 @@ maimai Timing Align 是一个用于将 maimai 游玩录屏与对应录音对齐�
 
 ## 本地运行
 
-在一个终端启动后端：
+根目录的 `dev.config.json` 统一配置后端与前端开发端口。启动整个项目：
 
 ```powershell
-cd backend
-dotnet run
+.\dev.ps1
 ```
 
-默认监听 `http://localhost:5236`。在另一个终端启动前端：
+首次运行可安装前端依赖后启动：
 
 ```powershell
-cd frontend
-bun install --frozen-lockfile
-bun run dev
+.\dev.ps1 -Install
 ```
 
-使用 Vite 输出的本地地址打开前端。开发服务器会将 `/api` 请求代理到后端 `http://localhost:5236`。
+默认后端监听 `http://localhost:5236`，前端监听 `http://localhost:5173`；Vite 的 `/api` 代理会自动指向配置的后端端口。也可继续按 `backend/README.md` 和 `frontend/README.md` 分别启动服务。
 
 ## 常用检查
 
