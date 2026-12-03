@@ -1,6 +1,8 @@
 [submodule "backend"]
 	path = backend
 	url = ../MaimaiTimingAlign.Backend.git
+	branch = master
 [submodule "frontend"]
 	path = frontend
 	url = ../MaimaiTimingAlign.Frontend.git
+	branch = master
