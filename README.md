@@ -24,10 +24,10 @@ maimai Timing Align 是一个用于将 maimai 游玩录像与对应录音对齐�
 
 开发运行：`dotnet run --project wpf/MaimaiTimingAlign.WPF.csproj`。程序优先使用可执行文件旁 `ffmpeg/` 内的 `ffmpeg.exe`、`ffprobe.exe`，其次从 `PATH` 查找。桌面版无需启动 Web 服务，也无需安装 Bun。分析、试听 WAV 及导出由共享 Core 处理；试听临时文件使用 Windows 用户临时目录。Windows 10 上的录像、音源及混音试听均使用随程序分发的 LibVLC；无需安装 VLC 或升级 Windows Media Player。分发时请保留 `libvlc/` 目录及其插件。
 
-发布时使用静态 FFmpeg 发行包，按选择的 Windows 架构准备 `bin/ffmpeg.exe`、`bin/ffprobe.exe`、`LICENSE` 及与该二进制对应的源码地址。例如：
+发布时使用静态 FFmpeg 发行包，准备 `ffmpeg.exe`、`ffprobe.exe` 和 `LICENSE`。`-FfmpegDirectory` 填写这两个 exe 所在目录；也可填写包含 `bin/` 子目录的发行包根目录。发布包会记录 `ffmpeg -version` 输出作为版本来源信息。例如：
 
 ```powershell
-.\wpf\publish.ps1 -FfmpegDirectory 'C:\tools\ffmpeg-release' -FfmpegSourceUrl '<发行版对应源码的 HTTPS 地址>'
+.\wpf\publish.ps1 -FfmpegDirectory 'C:\tools\ffmpeg-release'
 ```
 
 默认生成 `wpf/bin/publish/win-x64/`，目标机器需要 .NET 9 **Windows Desktop Runtime**；加 `-SelfContained` 则随包携带运行时。分发整个目录，保留 `ffmpeg/` 中的许可与来源信息，并按所选 FFmpeg 发行版的条款提供对应源码。运行 `MaimaiTimingAlign.WPF.exe` 即可，无需全局 FFmpeg。

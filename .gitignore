@@ -24,5 +24,5 @@ Thumbs.db
 **/data/
 **/temp/
 
-# experimental project
+# Experimental WPF project is maintained as a separate repository
 wpf

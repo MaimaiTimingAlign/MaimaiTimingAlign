@@ -80,9 +80,11 @@ curl -H "Content-Type: application/octet-stream" --data-binary "@song.flac" "htt
 | `sourceCoverage` | 有证据的区间数组，各项含 `startUs`、`endUs`、`durationUs`，使用**音源原始时间线** |
 | `matchedUs`、`sourceDurationUs` | 去重后的匹配覆盖时长、所选音源时长；两者之比可显示为覆盖率 |
 | `score`、`algorithms` | 排序分数（不代表正确概率），以及为该候选提供证据的算法名数组 |
-| `status`、`tailMatched` | `complete`（完整匹配）、`partial`（部分匹配）或 `needsReview`（偏移不一致，需试听确认）；`tailMatched` 表示音源选区尾段是否有证据 |
+| `status`、`tailMatched` | `complete`（完整匹配）、`partial`（部分匹配）或 `needsReview`（偏移不一致或依靠按键节奏，需试听确认）；`tailMatched` 表示音源选区尾段是否有证据 |
 | `earlyLateDifferenceUs` | 后段偏移减去前段偏移，保留正负号；缺少前段或后段证据时为 `null` |
-| `fitsVideo` | 整个音源选区能否放入录像。为 `false` 时，应先调整落点或音源选区，再试听或导出 |
+| `fitsVideo` | 能否直接试听或导出。录像开始前的音源会自动跳过。整段落在录像之前或末尾超出录像时为 `false` |
+
+在 `combined` 模式下，常规匹配没有候选时，后端会比较多个片段的起音节奏。若少数落点有跨片段的证据，且明显强于其余重复节拍，返回 `algorithms: ["rhythm"]` 的待确认候选。同等可信的节奏候选中优先保留可直接试听的落点。负的 `videoStartUs` 表示录像开始时音源选区已在播放。例如 `-1080000` 表示从录像零点开始混音，并跳过所选音源开头的 1.08 秒。
 
 ## 4. 试听与微调
 
@@ -103,7 +105,7 @@ curl -H "Content-Type: application/octet-stream" --data-binary "@song.flac" "htt
 }
 ```
 
-**混音参数**：`videoId`、`sourceId`、`videoStartUs` 必填；省略 `sourceRange` 会使用整段音源。`liveGain`（现场原声）和 `sourceGain`（清晰曲目）均为线性倍率，范围 `0` 至 `16`，默认 `1`，`0` 表示静音。两路增益只在插入区间生效，区间外保留现场原声。音源必须能从指定落点完整放入录像，否则返回 `422`。
+**混音参数**中 `videoId`、`sourceId`、`videoStartUs` 必填。省略 `sourceRange` 会使用整段音源。`liveGain`（现场原声）和 `sourceGain`（清晰曲目）均为线性倍率，范围 `0` 至 `16`，默认 `1`，`0` 表示静音。两路增益只在插入区间生效，区间外保留现场原声。传入候选的有符号落点和原始音源选区即可，后端在试听和导出时自动跳过录像开始前的部分。插入终点须大于零且在录像时长以内，否则返回 `422`。
 
 **试听位置**：`checkpoint` 默认为 `early`（从插入起点开始），`late` 从插入区间靠近末尾处开始。也可传顶层 `startUs` 指定录像时间线上的任意有效起点，它优先于 `checkpoint`。`durationUs` 默认为 8 秒，必须大于 0 且不超过 30 秒；遇到录像末尾会缩短。
 
