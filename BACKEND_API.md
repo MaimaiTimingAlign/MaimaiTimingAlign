@@ -14,6 +14,8 @@
 | POST | `/exports` | 确认混音并导出整段录像 | `202` 任务 ID |
 | GET | `/exports/{id}/file` | 下载成功导出的成片，ID 为导出任务 ID | `200 video/mp4`，支持字节范围请求 |
 
+Web API 仍按素材 ID 接收请求；本机文件路径不属于 HTTP 协议。桌面宿主可直接引用共享类库，入口和文件生命周期见 [后端说明](backend/README.md#直接调用-core)。
+
 ## 1. 上传录像和音源
 
 分别调用 `POST /media`。每次请求的 `Content-Type` 必须是 `application/octet-stream`，请求体直接放文件字节，不使用 `multipart/form-data`。可选查询参数 `name` 是显示文件名；含特殊字符时应做 URL 编码。默认单文件上限为 16 GiB，可用 `Media:MaxUploadBytes` 配置。

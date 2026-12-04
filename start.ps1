@@ -8,7 +8,7 @@ $config = Get-Content (Join-Path $root 'dev.config.json') -Raw | ConvertFrom-Jso
 $backendUrl = "http://localhost:$($config.backendPort)"
 
 $backend = Start-Process -FilePath 'dotnet' `
-    -ArgumentList @('run', '--project', (Join-Path $root 'backend\backend.csproj'), '--no-launch-profile', '--', '--urls', $backendUrl) `
+    -ArgumentList @('run', '--project', ('"{0}"' -f (Join-Path $root 'backend\src\MaimaiTimingAlign.Api\backend.csproj')), '--no-launch-profile', '--', '--urls', $backendUrl) `
     -WorkingDirectory $root -PassThru -NoNewWindow
 
 try {

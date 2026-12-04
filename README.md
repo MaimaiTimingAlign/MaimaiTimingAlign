@@ -47,7 +47,7 @@ bun run build
 在 `backend/` 执行：
 
 ```powershell
-dotnet build
+dotnet build src/MaimaiTimingAlign.Api/backend.csproj
 ```
 
 ## 工作流程
@@ -61,7 +61,7 @@ dotnet build
 
 ## 数据与配置
 
-媒体文件和任务状态由后端在本地处理。不要将个人媒体文件、构建产物、依赖目录或本机 IDE 状态提交到仓库。运行配置位于 `backend/appsettings*.json`，启动配置位于 `backend/Properties/launchSettings.json`。
+媒体文件和任务状态由后端在本地处理。不要将个人媒体文件、构建产物、依赖目录或本机 IDE 状态提交到仓库。Web 运行配置和启动配置分别位于 `backend/src/MaimaiTimingAlign.Api/` 下的 `appsettings*.json` 和 `Properties/launchSettings.json`。
 
 ## 仓库布局
 
