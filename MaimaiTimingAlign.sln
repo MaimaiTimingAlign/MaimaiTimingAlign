@@ -4,6 +4,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "backend", "backend\src\Maim
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MaimaiTimingAlign.Core", "backend\src\MaimaiTimingAlign.Core\MaimaiTimingAlign.Core.csproj", "{FDABC4BF-EC66-440C-838D-080B2D81947D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MaimaiTimingAlign.WPF", "wpf\MaimaiTimingAlign.WPF.csproj", "{A3418A11-62BE-47E9-A534-1C1083FCFC8B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{5411F1B5-0B02-4D02-9E6F-04EE5C718B47}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5411F1B5-0B02-4D02-9E6F-04EE5C718B47}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5411F1B5-0B02-4D02-9E6F-04EE5C718B47}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A3418A11-62BE-47E9-A534-1C1083FCFC8B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A3418A11-62BE-47E9-A534-1C1083FCFC8B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A3418A11-62BE-47E9-A534-1C1083FCFC8B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A3418A11-62BE-47E9-A534-1C1083FCFC8B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

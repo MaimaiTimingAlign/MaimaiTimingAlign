@@ -1,12 +1,13 @@
 # maimai Timing Align
 
-maimai Timing Align 是一个用于将 maimai 游玩录屏与对应录音对齐的本地 Web 工具。用户导入录屏和音频后，后端分析音频匹配证据并提供候选位置；用户可预览、微调时间位置与混音参数，确认后导出对齐视频。
+maimai Timing Align 是一个用于将 maimai 游玩录像与对应录音对齐的本地工具，提供 Web 和 Windows 桌面版。导入录像和音源后，可分析候选位置、同步试听、微调落点与双轨增益，确认后导出整段录像。
 
 ## 项目组成
 
 - `frontend/`：Vue 3 + TypeScript 单页应用，提供素材管理、分析结果、预览、时间微调和导出操作。该目录是独立 Git 仓库，详见 [前端说明](frontend/README.md)。
 - `backend/`：ASP.NET Core Web API，负责媒体探测与存储、音频对齐分析、作业管理、试听混音和视频导出。该目录是独立 Git 仓库，详见 [后端说明](backend/README.md)。
-- `MaimaiTimingAlign.sln`：后端 Visual Studio solution。
+- `wpf/`：Windows 桌面端，直接引用共享 Core，读取本地原文件。
+- `MaimaiTimingAlign.sln`：Core、Web API 和 WPF 的 Visual Studio solution。
 - `BACKEND_API.md`：HTTP API 参考。
 - `PLAN.md`：项目实施规划。
 
@@ -17,9 +18,21 @@ maimai Timing Align 是一个用于将 maimai 游玩录屏与对应录音对齐�
 - Windows（当前开发配置）
 - .NET 9 SDK
 - Bun
-- FFmpeg 和 ffprobe，并确保命令可在终端中执行
+- Web 后端：FFmpeg 和 ffprobe，并确保命令可在终端中执行；桌面版可使用随包文件或通过 `PATH` 查找
 
-## 本地运行
+## Windows 桌面版
+
+开发运行：`dotnet run --project wpf/MaimaiTimingAlign.WPF.csproj`。程序优先使用可执行文件旁 `ffmpeg/` 内的 `ffmpeg.exe`、`ffprobe.exe`，其次从 `PATH` 查找。桌面版无需启动 Web 服务，也无需安装 Bun。分析、试听 WAV 及导出由共享 Core 处理；试听临时文件使用 Windows 用户临时目录。Windows 10 上的录像、音源及混音试听均使用随程序分发的 LibVLC；无需安装 VLC 或升级 Windows Media Player。分发时请保留 `libvlc/` 目录及其插件。
+
+发布时使用静态 FFmpeg 发行包，按选择的 Windows 架构准备 `bin/ffmpeg.exe`、`bin/ffprobe.exe`、`LICENSE` 及与该二进制对应的源码地址。例如：
+
+```powershell
+.\wpf\publish.ps1 -FfmpegDirectory 'C:\tools\ffmpeg-release' -FfmpegSourceUrl '<发行版对应源码的 HTTPS 地址>'
+```
+
+默认生成 `wpf/bin/publish/win-x64/`，目标机器需要 .NET 9 **Windows Desktop Runtime**；加 `-SelfContained` 则随包携带运行时。分发整个目录，保留 `ffmpeg/` 中的许可与来源信息，并按所选 FFmpeg 发行版的条款提供对应源码。运行 `MaimaiTimingAlign.WPF.exe` 即可，无需全局 FFmpeg。
+
+## Web 本地运行
 
 根目录的 `dev.config.json` 统一配置后端与前端开发端口。启动整个项目：
 
